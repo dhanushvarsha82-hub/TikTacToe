@@ -1,19 +1,27 @@
 public class TicTacToe {
 
-    // Create empty board
-    static char[][] board = new char[3][3];
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     public static void main(String[] args) {
+        
+        // Continuous loop until win or draw
+        while (!gameOver) {
+            
+            if (isHumanTurn) {
+                humanMove(); // Executes human logic
+            } else {
+                computerMove(); // Executes computer logic (UC7)
+            }
 
-        // Place a move
-        placeMove(0, 0, 'X');
-
-        // Print updated cell
-        System.out.println(board[0][0]);  // Output: X
-    }
-
-    // UC6: Place symbol on board
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+            // Check if the last move ended the game
+            if (checkWin() || checkDraw()) {
+                gameOver = true;
+                System.out.println("The game has ended!");
+            } else {
+                // Switch turn: true becomes false, false becomes true
+                isHumanTurn = !isHumanTurn;
+            }
+        }
     }
 }
