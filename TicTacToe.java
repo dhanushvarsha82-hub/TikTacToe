@@ -1,20 +1,14 @@
+static boolean isValidMove(int row, int col) {
 
-public class TicTacToe {
-
-    public static void main(String[] args) {
-        int slot = 7;
-
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+    // Check boundaries (0 to 2)
+    if (row < 0 || row > 2 || col < 0 || col > 2) {
+        return false;
     }
 
-    // Converts slot number into row index (0–2)
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
+    // Check if the cell is empty
+    if (board[row][col] != ' ') {
+        return false;
     }
 
-    // Converts slot number into column index (0–2)
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
-    }
+    return true; // valid move
 }
