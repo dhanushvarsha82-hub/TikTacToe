@@ -1,19 +1,19 @@
 public class TicTacToe {
 
-    // Create empty board
     static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
-
-        // Place a move
-        placeMove(0, 0, 'X');
-
-        // Print updated cell
-        System.out.println(board[0][0]);  // Output: X
+        System.out.println(isDraw());
     }
 
-    // UC6: Place symbol on board
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+    static boolean isDraw() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
