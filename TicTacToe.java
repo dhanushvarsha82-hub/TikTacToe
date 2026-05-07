@@ -1,14 +1,19 @@
-static boolean isValidMove(int row, int col) {
+public class TicTacToe {
 
-    // Check boundaries (0 to 2)
-    if (row < 0 || row > 2 || col < 0 || col > 2) {
-        return false;
+    // Create empty board
+    static char[][] board = new char[3][3];
+
+    public static void main(String[] args) {
+
+        // Place a move
+        placeMove(0, 0, 'X');
+
+        // Print updated cell
+        System.out.println(board[0][0]);  // Output: X
     }
 
-    // Check if the cell is empty
-    if (board[row][col] != ' ') {
-        return false;
+    // UC6: Place symbol on board
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
-
-    return true; // valid move
 }
